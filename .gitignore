@@ -1,0 +1,32 @@
+# Platinum Tier - Protected files (NEVER sync these)
+.env*
+*.key
+*.pem
+*.secret
+credentials.json
+.vault_key
+
+# Dependencies
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+logs/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.egg-info/

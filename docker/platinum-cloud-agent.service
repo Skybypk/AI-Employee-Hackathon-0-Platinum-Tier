@@ -1,0 +1,32 @@
+# Platinum Cloud Agent - Systemd Service
+# Place in /etc/systemd/system/platinum-cloud-agent.service
+
+[Unit]
+Description=Platinum Tier Cloud Agent
+After=network.target postgresql.service redis.service
+Wants=postgresql.service redis.service
+
+[Service]
+Type=simple
+User=platinum
+Group=platinum
+WorkingDirectory=/opt/platinum
+Environment="PATH=/opt/platinum/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+Environment="AGENT_TYPE=cloud"
+ExecStart=/opt/platinum/.venv/bin/python agents/cloud/agent.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=platinum-cloud-agent
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/platinum/vault /opt/platinum/logs
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+# Platinum Tier - Python Requirements
+# Core dependencies for Python services
+
+# File watching
+watchdog>=3.0.0
+
+# System monitoring
+psutil>=5.9.0
+
+# MCP SDK (when available)
+# mcp>=0.1.0
+
+# Utilities
+python-dateutil>=2.8.2
+
+# HTTP requests (for API integrations)
+requests>=2.31.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# JSON schema validation
+jsonschema>=4.19.0
+
+# Async support
+aiohttp>=3.9.0
